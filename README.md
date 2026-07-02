@@ -30,55 +30,121 @@ Extended from [Sebastian Lague's Creating a 2D Platformer series](https://youtu.
   </ol>
 </details>
 
-## Description
-- 2D Platformer Hunter is a 2D platforming controller that uses raycast-based collision, extended from [Sebastian Lague's "Creating a 2D Platformer" series](https://youtu.be/MbWK8bCAU2w?list=PLFt_AvWsXl0f0hqURlhyIoAabKPgRsqjz.) featuring more customization and modularity.
-- [Demo Video](https://youtu.be/wnalr3_RULU)
-- [Example Tutorial Level](https://youtu.be/Sj-WD9qeFmc)
+# 2D Platformer Controller
 
-## Installation
-- Ensure you have the latest version of the [Unity Real-Time Development Platform](https://unity.com/download).
-- Navigate to Unity's top menu tab, select Window > Package Manager, and install this package through the following link: https://github.com/ta-david-yu/2D-Platformer-Hunter.git
+A customizable 2D platformer controller for Unity built using a raycast-based collision system. The project is designed to provide smooth and responsive character movement while keeping the code modular, reusable, and easy to extend for different types of platformer games.
 
-## Design
+---
 
-The code structure is based on a Input-Controller-Motor model. Each controller consists of three individual components: Input, Controller and Motor.
+# Table of Contents
 
-Each module can be replaced with user-customized module to achieve various gameplay mechanics.
-* The **Input** serves as the brain of the controller. The brain can be a preprogrammed AI system or be player-controlled. Input modules also support waypoint navigation for moving platforms.
-* The **Controller** represents the body of the controller. The body represents the actions a given character can perform. This includes regular movement, jumping, double-jumping, and dashing.
-* The **Motor** controls the physics acting on the controller. For example, a motor for a given character can collide with obstacles in a level. A motor for a platform or other level object can carry other motors and transforms.
+* Overview
+* Installation
+* Architecture
+* Features
+* Project Notes
+* License
 
-Other behaviours that do not belong to these three modules should instead be implemented in a different external components and set to listen to events sent out by one of these three main modules.
+---
 
-For instance, a sprite animation controller that swaps sprites when a character performs a jump should be set to listen to the OnJump event of the CharacterController object.
+# Overview
 
-## Features
+This project provides a complete movement system for 2D platformer games developed in Unity. It includes advanced movement mechanics such as jumping, wall interaction, climbing, dashing, moving platforms, and slope handling.
 
-### Jumping
-  - Jump Input Buffering
-    - An inputted jump will be held and buffered for a period of time until the character has an actionable jump again, to improve responsivenes.
-  - Coyote Time
-    - Also known colloquially as "Grace Period Jumping". If a jump input is registered very shortly after a player character moves off a jumpable surface, the jump still occurs despite technically being mid-air.
-  - Variable Jump Height depending on held button.
-  - Wall Jump
-  - Air Jump
-### Climbing
-  - Editable climbing area
-    - Supports climbing on designated areas such as ladders and ropes. Climbing and non-climbing areas are distinguished by an area trigger. The controller will smoothly interpolate its position from the area trigger onto  the climbable area.
-  - Ledge Grabbing
-  - Wall Climbing
-    - Configurable behavior depending on whether you prefer your controller to slide down walls or climb up them.
-### Other
-  - Dash modules that can be applied to controllers to alter dashing behavior.
-  - Smooth movement on slopes
-  - One-Way Platform component that horizontally translates a platform in one direction.
-  - Moving Platform component that includes a node editor for waypoint editing.    
+The codebase is organized into independent modules, allowing developers to modify or replace individual systems without affecting the entire controller.
 
-## Misc Notes
-- The raycaster collision layer must be on different layer than the GameObject, to ensure gravity scaling and prevent unintended behavior.
+---
 
-## Credits
-- [Character Sprites](https://rvros.itch.io/animated-pixel-hero)
+# Installation
 
-## License
-- Licensed under the [MIT License](LICENSE), meaning it is freely editable as long as the original copyright notice and disclaimers are included.
+1. Open your Unity project.
+2. Import all project files into the **Assets** folder.
+3. Ensure the required scenes, prefabs, and scripts are included.
+4. Configure collision layers and physics settings as needed.
+5. Open the demo scene and press **Play** to test the controller.
+
+---
+
+# Architecture
+
+The project follows a modular design consisting of three primary systems.
+
+### Input Module
+
+Handles all movement commands generated by the player or AI. This module processes walking, jumping, climbing, and other actions before sending them to the controller.
+
+### Controller Module
+
+Interprets input and determines which actions the character can perform. It manages movement states, jumping, wall interactions, climbing, and dash behavior.
+
+### Motor Module
+
+Responsible for movement calculations and collision detection using raycasts. It applies velocity, gravity, slope movement, and interactions with platforms.
+
+Additional gameplay systems such as animations, sound effects, particles, and UI should remain independent and respond through events or state changes.
+
+---
+
+# Features
+
+## Character Movement
+
+* Smooth horizontal movement
+* Accurate raycast collision detection
+* Stable movement on slopes
+* Adjustable movement speed
+
+## Jump System
+
+* Standard jump
+* Variable jump height
+* Jump buffering for improved responsiveness
+* Coyote Time (late jump support)
+* Double jump
+* Wall jump
+
+## Wall Mechanics
+
+* Wall sliding
+* Wall climbing
+* Configurable wall behavior
+
+## Climbing System
+
+* Ladder climbing
+* Rope climbing
+* Dedicated climb zones
+* Smooth transition into climbable areas
+
+## Dash System
+
+* Configurable dash mechanics
+* Easy to customize dash speed and duration
+* Supports multiple dash styles
+
+## Platform System
+
+* Moving platforms
+* One-way platforms
+* Platform carrying support
+* Waypoint-based platform movement
+
+## Collision System
+
+* Raycast-based collision detection
+* Smooth interaction with terrain
+* Reliable edge and obstacle detection
+
+---
+
+# Project Notes
+
+* Keep player objects and collision layers properly configured for accurate raycast detection.
+* Movement settings such as speed, gravity, jump force, and dash distance can be adjusted directly in the Unity Inspector.
+* Each module can be extended independently, making it simple to add new gameplay mechanics without modifying the entire controller.
+
+---
+
+# License
+
+This project is created for educational and development purposes. You are free to modify, extend, and use the project in your own Unity applications while maintaining appropriate attribution if required by your institution or organization.
